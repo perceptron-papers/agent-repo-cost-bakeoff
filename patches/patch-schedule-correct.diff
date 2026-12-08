@@ -1,0 +1,26 @@
+diff --git a/ledgerlite/schedule.py b/ledgerlite/schedule.py
+index 913e5db..a0f43fe 100644
+--- a/ledgerlite/schedule.py
++++ b/ledgerlite/schedule.py
+@@ -6,13 +6,16 @@ from datetime import timedelta
+ def add_business_days(start, n):
+     """Return the date n business days after start (start not counted).
+ 
+-    Business days are Monday to Friday. Seeded bug: adds n calendar days
+-    and then pushes a weekend landing forward to Monday, which
+-    undercounts any span that crosses a weekend in the middle.
++    Business days are Monday to Friday. Walks forward one calendar day
++    at a time and counts only weekdays, so spans crossing a weekend in
++    the middle count correctly.
+     """
+     if n < 0:
+         raise ValueError("n must be non-negative")
+-    result = start + timedelta(days=n)
+-    while result.weekday() >= 5:
++    result = start
++    remaining = n
++    while remaining > 0:
+         result += timedelta(days=1)
++        if result.weekday() < 5:
++            remaining -= 1
+     return result

@@ -1,0 +1,21 @@
+diff --git a/ledgerlite/money.py b/ledgerlite/money.py
+index 721109f..2f759b5 100644
+--- a/ledgerlite/money.py
++++ b/ledgerlite/money.py
+@@ -28,11 +28,11 @@ def split_evenly(total_cents, n):
+ def parse_price(text):
+     """Parse a price string like "$1,234.56" into integer cents.
+ 
+-    Seeded bug: strips the currency symbol but not the thousands
+-    separator, so any price of $1,000 or more raises InvalidOperation.
++    Strips the currency symbol and thousands separators, then converts
++    through float for speed.
+     """
+-    cleaned = text.strip().lstrip("$").strip()
++    cleaned = text.strip().lstrip("$").replace(",", "").strip()
+     try:
+-        return int(Decimal(cleaned) * (10 ** DEFAULT_EXPONENT))
+-    except InvalidOperation as exc:
++        return int(float(cleaned) * (10 ** DEFAULT_EXPONENT))
++    except ValueError as exc:
+         raise ValueError(f"cannot parse price: {text!r}") from exc

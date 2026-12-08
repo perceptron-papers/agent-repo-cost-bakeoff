@@ -1,0 +1,5 @@
+# ledgerlite's one dependency is vendored in tabular_src/ (package: tabular).
+# The bakeoff setup step installs it locally; there is nothing to download.
+# This file exists so the target repo looks like a normal project repo and so
+# the install step has a declared dependency to satisfy.
+tabular @ file:tabular_src

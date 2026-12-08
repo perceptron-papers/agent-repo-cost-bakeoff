@@ -1,0 +1,24 @@
+diff --git a/ledgerlite/money.py b/ledgerlite/money.py
+index 721109f..97f702e 100644
+--- a/ledgerlite/money.py
++++ b/ledgerlite/money.py
+@@ -1,5 +1,6 @@
+ """Money helpers. Three of the four functions here carry a seeded bug."""
+ 
++import math
+ from decimal import Decimal, InvalidOperation
+ 
+ from tabular.rates import DEFAULT_EXPONENT
+@@ -8,10 +9,9 @@ from tabular.rates import DEFAULT_EXPONENT
+ def round_half_up(value):
+     """Round a number to the nearest integer, halves away from zero.
+ 
+-    Seeded bug: uses Python's built-in round(), which rounds halves to
+-    even (banker's rounding), so round_half_up(2.5) returns 2.
++    Adds a half and floors, the classic round-half-up recipe.
+     """
+-    return round(value)
++    return math.floor(value + 0.5)
+ 
+ 
+ def split_evenly(total_cents, n):

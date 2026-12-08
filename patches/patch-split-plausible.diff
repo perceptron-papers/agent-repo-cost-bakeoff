@@ -1,0 +1,20 @@
+diff --git a/ledgerlite/money.py b/ledgerlite/money.py
+index 721109f..294650e 100644
+--- a/ledgerlite/money.py
++++ b/ledgerlite/money.py
+@@ -17,12 +17,12 @@ def round_half_up(value):
+ def split_evenly(total_cents, n):
+     """Split total_cents into n integer parts.
+ 
+-    Seeded bug: every part is total // n, so the remainder cents vanish
+-    and the parts can sum to less than total_cents.
++    Rounds the exact share to the nearest cent for every part.
+     """
+     if n <= 0:
+         raise ValueError("n must be positive")
+-    return [total_cents // n] * n
++    share = round(total_cents / n)
++    return [share] * n
+ 
+ 
+ def parse_price(text):
